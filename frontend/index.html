@@ -1,0 +1,167 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud PME | Natural Beauty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo">
+        <span class="logo-icon">✿</span>
+        CLOUD <span>PME</span>
+    </a>
+
+    <nav>
+        <a href="#home">Accueil</a>
+        <a href="#catalogue">Nos produits</a>
+        <a href="#commande">Commander</a>
+        <a href="#notifications">Notifications</a>
+    </nav>
+
+    <a href="#catalogue" class="nav-button">Découvrir →</a>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="eyebrow">✦ BEAUTÉ NATURELLE & AUTHENTIQUE</span>
+
+            <h1>
+                La nature au cœur
+                de votre <span>beauté.</span>
+            </h1>
+
+            <p>
+                Découvrez notre sélection de produits naturels,
+                soigneusement choisis pour prendre soin de vous
+                et de votre bien-être.
+            </p>
+
+            <a href="#catalogue" class="primary-button">
+                Explorer nos produits →
+            </a>
+
+            <div class="hero-note">
+                <span>✓</span> Naturel
+                <span>✓</span> Qualité
+                <span>✓</span> Bien-être
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85"
+                alt="Produits de beauté naturels">
+            <div class="image-label">
+                <span>✿</span>
+                <div>
+                    <strong>Natural Beauty</strong>
+                    <small>Simplement naturel.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="intro">
+        <span class="eyebrow">NOTRE UNIVERS</span>
+        <h2>Le meilleur de la nature, pour vous.</h2>
+        <p>Des produits sélectionnés avec soin pour votre quotidien.</p>
+    </section>
+
+    <section class="catalogue-section" id="catalogue">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">NOTRE SÉLECTION</span>
+                <h2>Nos produits</h2>
+                <p>Découvrez notre catalogue naturel.</p>
+            </div>
+            <span class="section-decoration">✿</span>
+        </div>
+
+        <div id="products" class="products">
+            Chargement des produits...
+        </div>
+    </section>
+
+    <section class="order-section" id="commande">
+        <div class="order-info">
+            <span class="eyebrow">UNE ENVIE NATURELLE ?</span>
+            <h2>Votre prochain coup de cœur commence ici.</h2>
+            <p>
+                Choisissez votre produit préféré et passez
+                votre commande en quelques secondes.
+            </p>
+
+            <div class="order-benefit">
+                <span>✓</span> Commande simple et rapide
+            </div>
+            <div class="order-benefit">
+                <span>✓</span> Confirmation automatique
+            </div>
+            <div class="order-benefit">
+                <span>✓</span> Suivi des notifications
+            </div>
+        </div>
+
+        <div class="order-card">
+            <div class="form-title">
+                <span>✿</span>
+                <div>
+                    <h3>Passer une commande</h3>
+                    <p>Remplissez les informations ci-dessous.</p>
+                </div>
+            </div>
+
+            <form id="orderForm">
+                <label for="product">Choisir un produit</label>
+                <select id="product" required></select>
+
+                <label for="quantity">Quantité</label>
+                <input id="quantity" type="number" min="1" value="1" required>
+
+                <button type="submit" class="submit-button">
+                    Confirmer ma commande →
+                </button>
+            </form>
+
+            <div id="orderResult"></div>
+        </div>
+    </section>
+
+    <section class="notifications-section" id="notifications">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">SUIVI EN TEMPS RÉEL</span>
+                <h2>Vos notifications</h2>
+                <p>Retrouvez ici les informations concernant vos commandes.</p>
+            </div>
+
+            <button id="refreshNotifications" class="refresh-button">
+                ↻ Actualiser
+            </button>
+        </div>
+
+        <div id="notifications"></div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-logo">✿ CLOUD PME</div>
+    <p>Votre boutique de produits naturels.</p>
+    <small>© 2026 Cloud PME — Projet Cloud Computing</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

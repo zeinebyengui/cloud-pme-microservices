@@ -1,0 +1,72 @@
+
+
+services:
+  catalogue:
+    build:
+      context: ./catalogue
+    container_name: catalogue-container
+    ports:
+      - "8000:8000"
+    volumes:
+      - catalogue-data:/app/data
+    networks:
+      - cloud-pme-network
+    restart: unless-stopped
+
+  commandes:
+    build:
+      context: ./commandes
+    container_name: commandes-container
+    ports:
+      - "5001:5001"
+    environment:
+      CATALOGUE_URL: http://catalogue:8000
+      NOTIFICATIONS_URL: http://notifications:8002
+    volumes:
+      - commandes-data:/app/data
+    networks:
+      - cloud-pme-network
+    depends_on:
+      - catalogue
+      - notifications
+    restart: unless-stopped
+
+  notifications:
+    build:
+      context: ./notifications
+    container_name: notifications-container
+    ports:
+      - "8002:8002"
+    volumes:
+      - notifications-data:/app/data
+    networks:
+      - cloud-pme-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: frontend-container
+    ports:
+      - "8080:80"
+    networks:
+      - cloud-pme-network
+    depends_on:
+      - catalogue
+      - commandes
+      - notifications
+    restart: unless-stopped
+
+volumes:
+  catalogue-data:
+    external: true
+  commandes-data:
+    external: true
+  notifications-data:
+    external: true
+
+networks:
+  cloud-pme-network:
+    external: true
+
+
